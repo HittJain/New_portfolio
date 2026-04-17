@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HITT.EXE — Portfolio v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+  <div class="grid-bg"></div>
+  <div id="particles"></div>
+  <div id="notification">
+    <div class="notif-icon" id="notifIcon">⚡</div>
+    <div class="notif-content">
+      <div class="notif-title" id="notifTitle">ACHIEVEMENT</div>
+      <div class="notif-body" id="notifBody">You earned points!</div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <header id="hud">
+    <div class="hud-left">
+      <div class="logo"><span class="logo-bracket">[</span>HITT<span class="logo-dot">.</span>EXE<span class="logo-bracket">]</span></div>
+      <div class="hud-stats">
+        <div class="xp-wrap">
+          <span class="stat-label">XP</span>
+          <div class="xp-bar"><div class="xp-fill" id="xpFill"></div><span class="xp-text" id="xpText">0 / 500</span></div>
+        </div>
+        <div class="score-wrap"><span class="stat-label">SCORE</span><span class="score-val" id="scoreDisplay">000000</span></div>
+        <div class="level-wrap"><span class="stat-label">LVL</span><span class="level-val" id="levelDisplay">01</span></div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="mainNav">
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#skills" class="nav-link">SKILLS</a>
+      <a href="#experience" class="nav-link">XP LOG</a>
+      <a href="#projects" class="nav-link">QUESTS</a>
+      <a href="#achievements" class="nav-link">BADGES</a>
+      <a href="#certs" class="nav-link">CERTS</a>
+      <a href="#minigame" class="nav-link">ARCADE</a>
+      <a href="#contact" class="nav-link">CONTACT</a>
+    </nav>
+  </header>
+
+  <div id="sideProgress">
+    <div class="sp-dot active" data-target="hero"><span class="sp-label">BOOT</span></div>
+    <div class="sp-dot" data-target="about"><span class="sp-label">ABOUT</span></div>
+    <div class="sp-dot" data-target="skills"><span class="sp-label">SKILLS</span></div>
+    <div class="sp-dot" data-target="experience"><span class="sp-label">XP LOG</span></div>
+    <div class="sp-dot" data-target="projects"><span class="sp-label">QUESTS</span></div>
+    <div class="sp-dot" data-target="achievements"><span class="sp-label">BADGES</span></div>
+    <div class="sp-dot" data-target="certs"><span class="sp-label">CERTS</span></div>
+    <div class="sp-dot" data-target="minigame"><span class="sp-label">ARCADE</span></div>
+    <div class="sp-dot" data-target="contact"><span class="sp-label">CONTACT</span></div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="boot-sequence" id="bootSeq">
+        <p class="boot-line" style="--d:.2s">&#9658; INITIALIZING PORTFOLIO v1.0...</p>
+        <p class="boot-line" style="--d:.7s">&#9658; LOADING PROFILE: HITT JAIN</p>
+        <p class="boot-line" style="--d:1.2s">&#9658; LOCATION: DELHI, INDIA <span class="ok">&#10003; OK</span></p>
+        <p class="boot-line" style="--d:1.7s">&#9658; CLASS: SOFTWARE DEVELOPER + CLOUD APPRENTICE <span class="ok">&#10003; OK</span></p>
+        <p class="boot-line" style="--d:2.2s">&#9658; STATUS: SEEKING ADVENTURES <span class="ok">&#10003; OK</span></p>
+        <p class="boot-line gold" style="--d:2.7s">&#9658; ALL SYSTEMS NOMINAL &mdash; WELCOME, PLAYER_ONE.</p>
+      </div>
+      <div class="hero-main">
+        <div class="hero-greeting">HI, I'M</div>
+        <h1 class="hero-name">
+          <span class="nc">H</span><span class="nw">I</span><span class="nc">T</span><span class="nw">T</span>
+          &nbsp;
+          <span class="nw">J</span><span class="nc">A</span><span class="nw">I</span><span class="nc">N</span>
+        </h1>
+        <div class="hero-title-line">
+          <span class="title-icon">&#9876;</span>
+          <span id="typedTitle"></span><span class="cursor-blink">_</span>
+        </div>
+        <p class="hero-desc">ABES Institute of Technology &middot; B.Tech CSE (AI Specialization) &middot; 2023&ndash;2027<br>Building mobile apps, exploring cloud infrastructure &amp; solving algorithmic puzzles.</p>
+        <div class="hero-stats-row">
+          <div class="stat-card"><div class="stat-num" data-target="500" data-suffix="+">0</div><div class="stat-lbl">PROBLEMS<br>SOLVED</div></div>
+          <div class="stat-card"><div class="stat-num" data-target="3">0</div><div class="stat-lbl">PROJECTS<br>SHIPPED</div></div>
+          <div class="stat-card"><div class="stat-num" data-target="5">0</div><div class="stat-lbl">CERTIFI-<br>CATIONS</div></div>
+          <div class="stat-card"><div class="stat-num" data-target="500" data-suffix="+">0</div><div class="stat-lbl">STUDENTS<br>REACHED</div></div>
+        </div>
+        <div class="hero-ctas">
+          <a href="#about" class="btn-primary">&#9658; START GAME</a>
+          <a href="#contact" class="btn-secondary">CONTACT ME</a>
+        </div>
+      </div>
+      <div class="scroll-hint"><span>SCROLL TO EXPLORE</span><div class="scroll-arrow"></div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 01</span>
+        <h2 class="section-title">CHARACTER SELECT</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid reveal">
+        <div class="character-card">
+          <div class="char-header"><span>PLAYER PROFILE</span><span class="char-stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span></div>
+          <div class="char-body">
+            <div class="pixel-art-wrap">
+              <svg class="pixel-avatar" viewBox="0 0 20 24" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="0" width="8" height="8" fill="#00ffe7"/>
+                <rect x="5" y="1" width="1" height="6" fill="#00ffe7"/>
+                <rect x="14" y="1" width="1" height="6" fill="#00ffe7"/>
+                <rect x="7" y="3" width="2" height="2" fill="#050a0f"/>
+                <rect x="11" y="3" width="2" height="2" fill="#050a0f"/>
+                <rect x="7" y="6" width="1" height="1" fill="#050a0f"/>
+                <rect x="8" y="7" width="4" height="1" fill="#050a0f"/>
+                <rect x="12" y="6" width="1" height="1" fill="#050a0f"/>
+                <rect x="5" y="8" width="10" height="7" fill="#ffd700"/>
+                <rect x="2" y="9" width="3" height="5" fill="#ffd700"/>
+                <rect x="15" y="9" width="3" height="5" fill="#ffd700"/>
+                <rect x="5" y="15" width="4" height="5" fill="#ffd700"/>
+                <rect x="11" y="15" width="4" height="5" fill="#ffd700"/>
+                <rect x="4" y="20" width="5" height="2" fill="#00ffe7"/>
+                <rect x="11" y="20" width="5" height="2" fill="#00ffe7"/>
+                <rect x="5" y="13" width="10" height="2" fill="#ff2d78"/>
+                <rect x="8" y="8" width="4" height="2" fill="#00ffe7"/>
+              </svg>
+            </div>
+            <div class="char-name">HITT JAIN</div>
+            <div class="char-class">&#9670; FULL-STACK APPRENTICE &#9670;</div>
+            <div class="char-stats-list">
+              <div class="cs-row"><span class="cs-key">CLASS</span><span class="cs-val">CS ENGINEER (AI)</span></div>
+              <div class="cs-row"><span class="cs-key">GUILD</span><span class="cs-val">ABES I.T.</span></div>
+              <div class="cs-row"><span class="cs-key">LEVEL</span><span class="cs-val">3 &middot; JUNIOR</span></div>
+              <div class="cs-row"><span class="cs-key">BASE</span><span class="cs-val">DELHI, INDIA</span></div>
+              <div class="cs-row"><span class="cs-key">WEAPON</span><span class="cs-val">FLUTTER + PY</span></div>
+              <div class="cs-row"><span class="cs-key">SPEC</span><span class="cs-val">MOBILE / AI</span></div>
+              <div class="cs-row"><span class="cs-key">STATUS</span><span class="cs-val available">&#9679; AVAILABLE</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="about-text-block">
+          <p>Greetings, adventurer. You've encountered <span class="hl-cyan">Hitt Jain</span> &mdash; a second-year <span class="hl-gold">Computer Science undergrad</span> specializing in <span class="hl-cyan">Artificial Intelligence</span> at ABES Institute of Technology, Ghaziabad.</p>
+          <p>Currently on an active quest as a <span class="hl-pink">Software Development Intern at Techmate</span>, crafting cross-platform mobile experiences with Flutter. Also leading outreach as <span class="hl-gold">PR Lead</span> at Prayaas Electoral Literacy Club &mdash; reaching 500+ students.</p>
+          <p>The character's skill tree spans <span class="hl-cyan">mobile development, backend engineering, cloud infrastructure</span>, and <span class="hl-cyan">machine learning</span>. Currently unlocking the AWS and DevOps expansion pack.</p>
+          <div class="lore-box">
+            <div class="lore-title">&#128218; ORIGIN STORY</div>
+            <p class="lore-text">"Born into the land of algorithms and logic gates, Hitt set out on a journey through the kingdoms of Flutter, Java, and Python &mdash; solving 500+ puzzles on CodeChef, reaching the national finals of Smart India Hackathon 2025, and building tools that bridge technology and human need. The adventure continues..."</p>
+          </div>
+          <div class="quick-links">
+            <a href="mailto:hittjaincsai27@gmail.com" class="ql-btn">&#128231; EMAIL</a>
+            <a href="https://linkedin.com/in/hitt-jain-34a83a27a" target="_blank" class="ql-btn">&#128188; LINKEDIN</a>
+            <a href="#contact" class="ql-btn">&#128228; HIRE ME</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 02</span>
+        <h2 class="section-title">SKILL TREE</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skill-collected-bar reveal">
+        <span class="scb-label">SKILLS COLLECTED:</span>
+        <div class="scb-track"><div class="scb-fill" id="skillsFill"></div></div>
+        <span class="scb-count" id="skillsCount">0 / 12</span>
+      </div>
+      <div class="skill-category reveal">&#9876; LANGUAGES &amp; FRAMEWORKS</div>
+      <div class="skill-grid reveal">
+        <div class="skill-node" data-skill="Python" data-pts="30" data-w="88" data-color="#00ffe7,#00b4d8"><div class="sn-icon">&#128013;</div><div class="sn-name">PYTHON</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 8 &middot; MASTERED</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="Flutter" data-pts="30" data-w="82" data-color="#00ffe7,#0077ff"><div class="sn-icon">&#128153;</div><div class="sn-name">FLUTTER</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 8 &middot; MASTERED</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="Java" data-pts="20" data-w="75" data-color="#ffd700,#ff6b35"><div class="sn-icon">&#9749;</div><div class="sn-name">JAVA</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 7 &middot; PROFICIENT</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="MySQL" data-pts="20" data-w="72" data-color="#a855f7,#7c3aed"><div class="sn-icon">&#128448;</div><div class="sn-name">SQL / MYSQL</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 7 &middot; PROFICIENT</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="C" data-pts="15" data-w="65" data-color="#39ff14,#00b4d8"><div class="sn-icon">&#9881;</div><div class="sn-name">C LANGUAGE</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 6 &middot; SKILLED</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="HTML/CSS" data-pts="15" data-w="72" data-color="#ff2d78,#a855f7"><div class="sn-icon">&#127760;</div><div class="sn-name">HTML / CSS</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 7 &middot; PROFICIENT</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+      </div>
+      <div class="skill-category reveal" style="margin-top:36px">&#9729; CLOUD, TOOLS &amp; AI</div>
+      <div class="skill-grid reveal">
+        <div class="skill-node" data-skill="Linux" data-pts="15" data-w="60" data-color="#ffd700,#ff6b35"><div class="sn-icon">&#128039;</div><div class="sn-name">LINUX</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 6 &middot; SKILLED</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="AWS" data-pts="10" data-w="40" data-color="#ff9900,#ff6b35"><div class="sn-icon">&#9729;</div><div class="sn-name">AWS (EC2/IAM)</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 4 &middot; LEARNING</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="Docker" data-pts="10" data-w="25" data-color="#00ffe7,#0077ff"><div class="sn-icon">&#128051;</div><div class="sn-name">DOCKER</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 2 &middot; ROADMAP</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="Git" data-pts="15" data-w="75" data-color="#ff2d78,#a855f7"><div class="sn-icon">&#128256;</div><div class="sn-name">GIT / GITHUB</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 7 &middot; PROFICIENT</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="ML" data-pts="10" data-w="45" data-color="#39ff14,#00b4d8"><div class="sn-icon">&#129302;</div><div class="sn-name">ML CONCEPTS</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 4 &middot; LEARNING</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+        <div class="skill-node" data-skill="GenAI" data-pts="10" data-w="50" data-color="#a855f7,#ff2d78"><div class="sn-icon">&#10024;</div><div class="sn-name">GENERATIVE AI</div><div class="sn-bar"><div class="sn-fill"></div></div><div class="sn-level">LVL 5 &middot; SKILLED</div><div class="sn-collected">&#10003; COLLECTED</div></div>
+      </div>
+      <p class="skill-hint reveal">&#128161; Click any skill node to collect it and earn XP!</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 03</span>
+        <h2 class="section-title">ADVENTURE LOG</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot" style="--dc:var(--cyan)"></div>
+          <div class="tl-content">
+            <div class="tl-date">JUNE 2024 &ndash; PRESENT</div>
+            <div class="tl-role">Software Development Intern</div>
+            <div class="tl-company">&#9876; Techmate &middot; Remote</div>
+            <ul class="tl-bullets">
+              <li>Developed and maintained cross-platform mobile apps using Flutter with modular architecture</li>
+              <li>Collaborated with designers and backend developers on user-centric features</li>
+              <li>Participated in code reviews, debugging sessions, and agile sprint cycles</li>
+              <li>Focused on performance optimization and maintainability improvements</li>
+            </ul>
+            <div class="tl-tags"><span class="ttag">Flutter</span><span class="ttag">Agile</span><span class="ttag">Mobile Dev</span><span class="ttag">Remote</span></div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot" style="--dc:var(--purple)"></div>
+          <div class="tl-content">
+            <div class="tl-date">OCT 2023 &ndash; PRESENT</div>
+            <div class="tl-role">Outreach &amp; PR Lead</div>
+            <div class="tl-company">&#127894; Prayaas &ndash; Electoral Literacy Club &middot; ABES I.T.</div>
+            <ul class="tl-bullets">
+              <li>Led outreach initiatives engaging 500+ students across the institution</li>
+              <li>Coordinated with faculty, student teams, and external organizations</li>
+              <li>Managed communication strategies, event promotions, and content dissemination</li>
+              <li>Developed leadership and stakeholder management skills</li>
+            </ul>
+            <div class="tl-tags"><span class="ttag">Leadership</span><span class="ttag">Outreach</span><span class="ttag">PR</span><span class="ttag">Events</span></div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot" style="--dc:var(--gold)"></div>
+          <div class="tl-content">
+            <div class="tl-date">2023 &ndash; PRESENT</div>
+            <div class="tl-role">B.Tech CSE &mdash; AI Specialization</div>
+            <div class="tl-company">&#127979; ABES Institute of Technology, Ghaziabad</div>
+            <ul class="tl-bullets">
+              <li>Pursuing core subjects: Data Structures, OOP, DBMS, OS, Networking, ML</li>
+              <li>Active member of coding clubs and technical committees</li>
+              <li>Completed 500+ competitive programming problems on CodeChef</li>
+            </ul>
+            <div class="tl-tags"><span class="ttag">CS Core</span><span class="ttag">AI/ML</span><span class="ttag">Competitive Prog.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 04</span>
+        <h2 class="section-title">ACTIVE QUESTS</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card reveal featured" data-pts="40">
+          <div class="pc-ribbon">FEATURED</div>
+          <div class="pc-header"><span class="pc-level">QUEST LVL 5</span><span class="pc-status complete">&#10003; SHIPPED</span></div>
+          <div class="pc-body">
+            <div class="pc-icon">&#128065;</div>
+            <h3 class="pc-name">Eye Disease Detection</h3>
+            <p class="pc-desc">Healthcare-oriented AI application for preliminary eye disease screening. Implements AI-assisted workflows for image upload, diagnosis report generation, and treatment guidance focused on accessibility and real-world healthcare impact.</p>
+            <div class="pc-tags"><span>Flutter</span><span>AI Diagnosis</span><span>Healthcare</span><span>Image ML</span></div>
+            <div class="pc-footer"><span class="pc-xp">&#127942; +40 XP</span><div class="pc-diff"><span>DIFFICULTY</span><div class="diff-bar"><div style="width:80%"></div></div><span>HARD</span></div></div>
+          </div>
+        </div>
+        <div class="project-card reveal" data-pts="40">
+          <div class="pc-header"><span class="pc-level">QUEST LVL 6</span><span class="pc-status complete">&#10003; SHIPPED</span></div>
+          <div class="pc-body">
+            <div class="pc-icon">&#127973;</div>
+            <h3 class="pc-name">Medicare2 &mdash; Medical Platform</h3>
+            <p class="pc-desc">Full-stack medical services web application with secure user authentication and role-based access control. Database-driven modules for medicine listings, MVC architecture, and DAO pattern for clean backend design.</p>
+            <div class="pc-tags"><span>Java</span><span>JSP/Servlets</span><span>MySQL</span><span>Apache Tomcat</span><span>MVC</span></div>
+            <div class="pc-footer"><span class="pc-xp">&#127942; +40 XP</span><div class="pc-diff"><span>DIFFICULTY</span><div class="diff-bar"><div style="width:95%"></div></div><span>EXPERT</span></div></div>
+          </div>
+        </div>
+        <div class="project-card reveal" data-pts="35">
+          <div class="pc-header"><span class="pc-level">QUEST LVL 4</span><span class="pc-status beta">&#9889; IN PROGRESS</span></div>
+          <div class="pc-body">
+            <div class="pc-icon">&#128499;</div>
+            <h3 class="pc-name">AI Fraud-Free Voter Platform</h3>
+            <p class="pc-desc">Secure and transparent voting assistance platform powered by AI concepts. Focuses on system integrity, fraud prevention mechanisms, and user trust through verifiable processes and transparent operations.</p>
+            <div class="pc-tags"><span>Web Tech</span><span>AI Concepts</span><span>Security</span><span>Civic Tech</span></div>
+            <div class="pc-footer"><span class="pc-xp">&#127942; +35 XP</span><div class="pc-diff"><span>DIFFICULTY</span><div class="diff-bar"><div style="width:75%"></div></div><span>HARD</span></div></div>
+          </div>
+        </div>
+        <div class="project-card reveal" data-pts="25">
+          <div class="pc-header"><span class="pc-level">QUEST LVL 3</span><span class="pc-status ongoing">&#9679; ONGOING</span></div>
+          <div class="pc-body">
+            <div class="pc-icon">&#128241;</div>
+            <h3 class="pc-name">Techmate &mdash; Mobile Apps</h3>
+            <p class="pc-desc">Cross-platform mobile application development in a professional agile environment. Modular Flutter architecture, code reviews, collaboration with designers and backend developers, and iterative sprint-based releases.</p>
+            <div class="pc-tags"><span>Flutter</span><span>Agile</span><span>Cross-Platform</span><span>Remote</span></div>
+            <div class="pc-footer"><span class="pc-xp">&#127942; +25 XP</span><div class="pc-diff"><span>DIFFICULTY</span><div class="diff-bar"><div style="width:60%"></div></div><span>MEDIUM</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 05</span>
+        <h2 class="section-title">ACHIEVEMENT VAULT</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="achievements-grid">
+        <div class="badge-card reveal unlocked" data-pts="50"><div class="badge-glow"></div><span class="badge-new-tag">NEW!</span><div class="badge-icon-wrap">&#127942;</div><div class="badge-name">NATIONAL FINALIST</div><div class="badge-desc">Smart India Hackathon 2025 &mdash; Reached the national finals competing against top engineering teams across India.</div><div class="badge-pts">+50 XP</div></div>
+        <div class="badge-card reveal unlocked" data-pts="30"><div class="badge-glow"></div><div class="badge-icon-wrap">&#128241;</div><div class="badge-name">APP ARCHITECT</div><div class="badge-desc">Technovation Hackathon &mdash; Mobile Application Development category. Built and presented a functional mobile solution under pressure.</div><div class="badge-pts">+30 XP</div></div>
+        <div class="badge-card reveal unlocked" data-pts="25"><div class="badge-glow"></div><div class="badge-icon-wrap">&#9876;</div><div class="badge-name">CODE WARRIOR</div><div class="badge-desc">Hackemon Competitive Programming Event &mdash; Demonstrated algorithmic problem-solving under competitive time pressure.</div><div class="badge-pts">+25 XP</div></div>
+        <div class="badge-card reveal unlocked" data-pts="50"><div class="badge-glow"></div><div class="badge-icon-wrap">&#129518;</div><div class="badge-name">PROBLEM SLAYER</div><div class="badge-desc">500+ algorithmic problems solved on CodeChef with multiple achievement badges. A testament to algorithmic mastery.</div><div class="badge-pts">+50 XP</div></div>
+        <div class="badge-card reveal unlocked" data-pts="20"><div class="badge-glow"></div><div class="badge-icon-wrap">&#128226;</div><div class="badge-name">PEOPLE'S CHAMPION</div><div class="badge-desc">Reached and engaged 500+ students through outreach programs as PR Lead at Prayaas Electoral Literacy Club.</div><div class="badge-pts">+20 XP</div></div>
+        <div class="badge-card reveal locked" data-pts="0"><div class="badge-icon-wrap">&#127775;</div><div class="badge-name">CLOUD MASTER</div><div class="badge-desc">Currently unlocking... AWS Cloud Practitioner certification in progress. Stay tuned!</div><div class="badge-pts locked-label">&#128274; LOCKED</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 06</span>
+        <h2 class="section-title">POWER-UP VAULT</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card reveal" data-pts="20"><div class="cert-icon-wrap">&#9729;</div><div class="cert-info"><div class="cert-name">Azure AI Fundamentals</div><div class="cert-issuer">Microsoft Learn Student Ambassador Program</div></div><div class="cert-badge verified">&#10003; VERIFIED</div></div>
+        <div class="cert-card reveal" data-pts="20"><div class="cert-icon-wrap">&#128272;</div><div class="cert-info"><div class="cert-name">Cyber Job Simulation</div><div class="cert-issuer">Deloitte Australia &middot; Forage Platform</div></div><div class="cert-badge verified">&#10003; VERIFIED</div></div>
+        <div class="cert-card reveal" data-pts="20"><div class="cert-icon-wrap">&#129302;</div><div class="cert-info"><div class="cert-name">Generative AI Certification</div><div class="cert-issuer">Prompt Engineering &amp; LLM Applications</div></div><div class="cert-badge verified">&#10003; VERIFIED</div></div>
+        <div class="cert-card reveal" data-pts="20"><div class="cert-icon-wrap">&#128153;</div><div class="cert-info"><div class="cert-name">Flutter &amp; Android Dev Program</div><div class="cert-issuer">Google Developer Group (GDG)</div></div><div class="cert-badge verified">&#10003; VERIFIED</div></div>
+        <div class="cert-card reveal" data-pts="20"><div class="cert-icon-wrap">&#128737;</div><div class="cert-info"><div class="cert-name">Cybersecurity Fundamentals</div><div class="cert-issuer">Network Security &amp; Threat Analysis</div></div><div class="cert-badge verified">&#10003; VERIFIED</div></div>
+        <div class="cert-card reveal pending" data-pts="0"><div class="cert-icon-wrap">&#128274;</div><div class="cert-info"><div class="cert-name">AWS Cloud Practitioner</div><div class="cert-issuer">Amazon Web Services &mdash; IN PROGRESS</div></div><div class="cert-badge pending-badge">&#8987; PENDING</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINIGAME -->
+  <section id="minigame" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 07</span>
+        <h2 class="section-title">ARCADE CHALLENGE</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="arcade-wrap reveal">
+        <div class="arcade-frame">
+          <div class="arcade-screen">
+            <canvas id="gameCanvas" width="560" height="320"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <div class="go-content">
+                <div class="go-title" id="goTitle">&#127918; DEBUG RUNNER</div>
+                <div class="go-sub" id="goSub">Catch bugs &middot; Dodge viruses &middot; Earn XP!</div>
+                <div class="go-controls">&#8592; &#8594; Arrow Keys / A D to Move</div>
+                <button class="go-btn" id="goBtn">&#9658; PLAY NOW</button>
+              </div>
+            </div>
+          </div>
+          <div class="arcade-hud">
+            <div class="ah-item"><span class="ah-label">BUGS</span><span id="bugCount" class="ah-val">0</span></div>
+            <div class="ah-item"><span class="ah-label">LIVES</span><span id="livesDisplay" class="ah-val">&#10084;&#10084;&#10084;</span></div>
+            <div class="ah-item"><span class="ah-label">LEVEL</span><span id="gameLevel" class="ah-val">1</span></div>
+            <div class="ah-item"><span class="ah-label">HI-SCORE</span><span id="hiScore" class="ah-val">0</span></div>
+          </div>
+        </div>
+        <div class="arcade-info">
+          <h3>HOW TO PLAY</h3>
+          <ul>
+            <li>&#128640; Move your ship left &amp; right</li>
+            <li>&#128027; Catch bugs = +10 XP each</li>
+            <li>&#128128; Avoid viruses &mdash; lose a life!</li>
+            <li>&#9889; Collect power-ups for bonus XP</li>
+            <li>&#127919; Speed increases each level</li>
+          </ul>
+          <div class="arcade-tip">Each bug you squash adds real XP to your portfolio score!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">// 08</span>
+        <h2 class="section-title">SEND MESSAGE</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <p class="contact-intro">Ready to team up? Connect for collaborations, opportunities, or just to talk tech. Each interaction earns you bonus XP!</p>
+          <div class="social-list">
+            <a href="mailto:hittjaincsai27@gmail.com" class="social-card" data-pts="15"><div class="sc-icon">&#128231;</div><div class="sc-info"><div class="sc-name">EMAIL</div><div class="sc-handle">hittjaincsai27@gmail.com</div></div><div class="sc-pts">+15 XP</div></a>
+            <a href="https://linkedin.com/in/hitt-jain-34a83a27a" target="_blank" class="social-card" data-pts="15"><div class="sc-icon">&#128188;</div><div class="sc-info"><div class="sc-name">LINKEDIN</div><div class="sc-handle">hitt-jain-34a83a27a</div></div><div class="sc-pts">+15 XP</div></a>
+            <div class="social-card" data-pts="10"><div class="sc-icon">&#9876;</div><div class="sc-info"><div class="sc-name">CODECHEF</div><div class="sc-handle">500+ Problems Solved</div></div><div class="sc-pts">+10 XP</div></div>
+            <div class="social-card" data-pts="10"><div class="sc-icon">&#127979;</div><div class="sc-info"><div class="sc-name">ABES INSTITUTE</div><div class="sc-handle">Ghaziabad, UP, India</div></div><div class="sc-pts">+10 XP</div></div>
+          </div>
+        </div>
+        <div class="contact-right reveal">
+          <div class="contact-form" id="contactForm">
+            <div class="cf-field"><label class="cf-label">YOUR NAME</label><input class="cf-input" id="cfName" type="text" placeholder="Player_001" autocomplete="off"/></div>
+            <div class="cf-field"><label class="cf-label">YOUR EMAIL</label><input class="cf-input" id="cfEmail" type="email" placeholder="player@domain.com" autocomplete="off"/></div>
+            <div class="cf-field"><label class="cf-label">SUBJECT</label><input class="cf-input" id="cfSubject" type="text" placeholder="Quest Collaboration / Internship / ..." autocomplete="off"/></div>
+            <div class="cf-field"><label class="cf-label">MESSAGE</label><textarea class="cf-textarea" id="cfMessage" placeholder="Type your quest description here..."></textarea></div>
+            <button class="cf-submit" id="cfSubmit"><span id="cfBtnText">&#9658; SEND MESSAGE</span></button>
+            <div class="cf-success" id="cfSuccess">&#9989; Message transmitted! +25 XP earned.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo"><span class="logo-bracket">[</span>HITT<span class="logo-dot">.</span>EXE<span class="logo-bracket">]</span></div>
+        <nav class="footer-nav">
+          <a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">QUESTS</a><a href="#achievements">BADGES</a><a href="#contact">CONTACT</a>
+        </nav>
+      </div>
+      <div class="footer-mid">
+        <div class="footer-final-score"><span>YOUR FINAL SCORE:</span><span class="ffs-val" id="finalScore">000000</span></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Hitt Jain &middot; Delhi, India</span>
+        <span>Built with <span class="heart">&#10084;</span> + lots of <span class="coffee">&#9749;</span></span>
+        <span>ALL RIGHTS RESERVED</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
